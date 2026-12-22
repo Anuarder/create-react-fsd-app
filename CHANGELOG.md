@@ -5,6 +5,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-22
+
+### ⚠️ Breaking
+
+- Node.js 22.22.2+, 24.15.0+ or 26+ is required
+
+### ✨ Added
+
+- `clean-code` skill for Claude Code in `.claude/skills/clean-code`
+- Example test for the routes provider, so `npm test` passes in a new project
+- Typed environment variables in `src/vite-env.d.ts`
+- `bun run test:smoke` generates a project and runs its checks; CI uses it too
+
+### 🔄 Changed
+
+- Vite 8, Vitest 5, React Router 8, ESLint 10, TypeScript 6.0, and current versions of everything else
+- `eslint-plugin-react` and `eslint-plugin-react-hooks` replaced with `@eslint-react/eslint-plugin`: the first one does not support ESLint 10, the new one covers both
+- Production builds are minified with Vite's built-in minifier instead of Terser
+- Generated files follow the generated Prettier config
+
+### 🐛 Fixed
+
+- The `post-checkout` hook no longer deletes a branch that has unmerged commits
+- `npm run test:coverage` failed because `@vitest/coverage-v8` was missing
+- Cancelling the CLI after the first question still created the project
+- The CLI overwrote files when the target directory already existed
+
+### 🗑️ Removed
+
+- `tailwind.config.ts` (Tailwind CSS 4 does not read it), `terser`, `eslint-plugin-import` (was not used)
+- `legacy-peer-deps` from `.npmrc`: there are no peer dependency conflicts left
+
 ## [1.0.2] - 2026-01-07
 
 > **[View Release on GitHub](https://github.com/Anuarder/create-react-fsd-app/releases/tag/v1.0.2)**
@@ -165,7 +197,8 @@ The first stable release of `create-react-fsd-app` - a modern CLI tool for scaff
 - **License**: MIT
 - **Repository**: [github.com/Anuarder/create-react-fsd-app](https://github.com/Anuarder/create-react-fsd-app)
 
-[Unreleased]: https://github.com/Anuarder/create-react-fsd-app/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/Anuarder/create-react-fsd-app/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/Anuarder/create-react-fsd-app/releases/tag/v2.0.0
 [1.0.2]: https://github.com/Anuarder/create-react-fsd-app/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Anuarder/create-react-fsd-app/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Anuarder/create-react-fsd-app/releases/tag/v1.0.0

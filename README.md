@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/create-react-fsd-app.svg)](https://www.npmjs.com/package/create-react-fsd-app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D20.10.0-brightgreen)](https://nodejs.org/)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D22.22.2-brightgreen)](https://nodejs.org/)
 
 🚀 A modern CLI tool to scaffold **Feature-Sliced Design** React applications with best practices baked in.
 
@@ -30,6 +30,7 @@ Get started with a production-ready React app featuring TypeScript, Vite, TanSta
 - 📏 **ESLint** with comprehensive rules
 - 💅 **Prettier** with import sorting
 - 🪝 **Optional Git Hooks** for branch naming and commit validation
+- 🤖 **AI-ready** - `CLAUDE.md` project rules and a `clean-code` skill for Claude Code
 
 ## Quick Start
 
@@ -70,8 +71,6 @@ This CLI will help you scaffold a Feature-Sliced Design React application.
 ✔ What is your ticket prefix? (e.g., "kan" for kan-123) … jira
 
 📦 Creating project: my-awesome-app...
-✅ Directory structure created
-✅ All files generated
 ✅ Project created successfully!
 
 📝 Next steps:
@@ -105,6 +104,11 @@ Happy coding! 🎉
 ```
 my-app/
 ├── CLAUDE.md                    # AI coding rules and standards
+├── .claude/
+│   └── skills/
+│       └── clean-code/          # Clean code skill for Claude Code
+│           ├── SKILL.md
+│           └── references/
 ├── .gitignore
 ├── package.json
 ├── .npmrc                       # NPM configuration
@@ -115,7 +119,6 @@ my-app/
 ├── tsconfig.node.json
 ├── vite.config.ts
 ├── vitest.config.ts
-├── tailwind.config.ts
 ├── .env
 ├── .env.example
 ├── git-hooks/                   # Optional: Git hooks
@@ -137,7 +140,8 @@ my-app/
     │   └── providers/
     │       ├── index.ts
     │       ├── routes/
-    │       │   └── index.tsx
+    │       │   ├── index.tsx
+    │       │   └── RoutesProvider.test.tsx
     │       └── tanstack-query/
     │           └── index.tsx
     ├── entities/
@@ -224,6 +228,10 @@ The generated project includes comprehensive coding standards in `CLAUDE.md`:
 - **TypeScript**: Strict mode with explicit return types
 - **Testing**: Vitest with React Testing Library
 
+### Clean code skill
+
+The project also ships a [Claude Code skill](https://code.claude.com/docs/en/skills) in `.claude/skills/clean-code`. Claude uses it on its own when it writes or reviews code, or you can call it with `/clean-code`. If the skill and `CLAUDE.md` disagree, `CLAUDE.md` wins.
+
 ## Git Hooks (Optional)
 
 If enabled, the project includes:
@@ -246,14 +254,14 @@ Runs ESLint and Prettier on staged files
 | Category | Technology | Version |
 |----------|-----------|---------|
 | UI Library | React | 19 |
-| Language | TypeScript | 5.7 |
-| Build Tool | Vite | 6 |
+| Language | TypeScript | 6.0 |
+| Build Tool | Vite | 8 |
 | Styling | Tailwind CSS | 4 |
 | Server State | TanStack Query | 5 |
 | Client State | Zustand | 5 |
-| Routing | React Router | 7 |
-| Testing | Vitest | 2 |
-| Linting | ESLint | 9 |
+| Routing | React Router | 8 |
+| Testing | Vitest | 5 |
+| Linting | ESLint | 10 |
 | Formatting | Prettier | 3 |
 
 ## Comparison with Other Tools
@@ -266,7 +274,7 @@ Runs ESLint and Prettier on staged files
 | State Management | ✅ Pre-configured | ❌ | ❌ | ❌ |
 | Path Aliases | ✅ | ❌ | ⚠️ Manual | ✅ |
 | Git Hooks | ✅ Optional | ❌ | ❌ | ❌ |
-| Coding Standards | ✅ CLAUDE.md | ❌ | ❌ | ❌ |
+| Coding Standards | ✅ CLAUDE.md + clean-code skill | ❌ | ❌ | ❌ |
 | Architecture Guide | ✅ | ❌ | ❌ | ⚠️ App Router |
 
 ## FAQ
@@ -292,9 +300,13 @@ The generated project includes opinionated choices for best practices. However, 
 
 Currently, the CLI generates a fixed structure. If you need customization, you can fork the repository and modify the templates in `src/templates/`.
 
-### Why Node.js >= 20.10.0?
+### Which Node.js version do I need?
 
-The CLI uses modern Node.js features and ESM modules. Node 20 LTS provides the best stability and performance.
+Node.js 22.22.2+, 24.15.0+ or 26+. This is the range that the tools in the generated project (React Router 8, Vitest 5, jsdom) support.
+
+### Why TypeScript 6 and not 7?
+
+`typescript-eslint` does not support TypeScript 7 yet, so the generated project stays on 6.0.
 
 ### Is this production-ready?
 

@@ -6,7 +6,7 @@ Thank you for your interest in contributing to create-react-fsd-app! This docume
 
 ### Prerequisites
 
-- Node.js >= 20.10.0
+- Node.js >= 22.22.2
 - Bun (recommended) or npm
 - Git
 
@@ -44,7 +44,14 @@ bun run build
 
 ### Testing Your Changes Locally
 
-Before submitting a PR, test your changes:
+Before submitting a PR, run the type check and the smoke test. The smoke test generates a project in a temporary directory, installs it and runs its lint, format check, build and tests:
+
+```bash
+bun run typecheck
+bun run test:smoke
+```
+
+To try the CLI by hand:
 
 ```bash
 # Build the package
@@ -66,12 +73,16 @@ npm run dev
 ```
 create-react-fsd-app/
 ├── src/
-│   ├── index.ts              # Main CLI entry point
+│   ├── index.ts              # CLI entry point (prompts)
+│   ├── create-project.ts     # List of generated files
 │   └── templates/            # Template generators
+│       ├── clean-code-skill/ # Clean code skill (plain Markdown)
 │       ├── package-json.ts   # Package.json template
 │       ├── vite-config.ts    # Vite config template
 │       ├── react/            # React-specific templates
 │       └── shared/           # Shared templates
+├── scripts/
+│   └── smoke-test.ts         # Generates a project and runs its checks
 ├── dist/                     # Compiled output (gitignored)
 ├── package.json
 └── tsconfig.json
@@ -90,15 +101,12 @@ create-react-fsd-app/
    }
    ```
 
-2. Import and use it in `src/index.ts`:
+2. Import it in `src/create-project.ts` and add the file path:
    ```typescript
    import { generateYourTemplate } from './templates/your-template';
    
-   // In generateFiles function:
-   await writeFile(
-     join(projectDir, 'path/to/file'),
-     generateYourTemplate()
-   );
+   // In getProjectFiles():
+   'path/to/file': generateYourTemplate(),
    ```
 
 ### Modifying Existing Templates
@@ -120,7 +128,7 @@ create-react-fsd-app/
    }
    ```
 
-2. Add to `ProjectConfig` interface:
+2. Add to the `ProjectConfig` interface in `src/create-project.ts`:
    ```typescript
    interface ProjectConfig {
      // ... existing fields
@@ -128,7 +136,7 @@ create-react-fsd-app/
    }
    ```
 
-3. Use the option in `generateFiles` or `createProject` functions
+3. Use the option in `createProject`
 
 ## Code Style
 
