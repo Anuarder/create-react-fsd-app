@@ -48,6 +48,11 @@ export function generateClaudeRules(projectName: string): string {
 
 # 🎨 Coding Standards
 
+## Clean Code Skill
+
+General rules for simple, readable code live in the \`clean-code\` skill: \`.claude/skills/clean-code/SKILL.md\`.
+Use it whenever you write, refactor or review code. If the skill and this file disagree, this file wins.
+
 ## Code Formatting (Prettier)
 
 - Use single quotes (\`'\`) not double quotes (\`"\`)
@@ -69,6 +74,7 @@ export function generateClaudeRules(projectName: string): string {
 ### When to Write Custom CSS
 
 Custom CSS should be avoided in favor of Tailwind utility classes. Only write custom CSS when:
+
 - Creating complex animations that Tailwind doesn't support (very rare)
 - Dealing with third-party components that require custom styling
 - Implementing browser-specific fixes that can't be done with Tailwind
@@ -79,9 +85,9 @@ Custom CSS should be avoided in favor of Tailwind utility classes. Only write cu
 // ✅ Correct: Use Tailwind utilities
 function Card() {
   return (
-    <div className="flex items-center justify-between p-4 bg-white rounded-lg shadow-md">
+    <div className="flex items-center justify-between rounded-lg bg-white p-4 shadow-md">
       <h2 className="text-xl font-bold text-gray-900">Title</h2>
-      <button className="px-4 py-2 text-white bg-blue-600 rounded hover:bg-blue-700 transition-colors">
+      <button className="rounded bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700">
         Click me
       </button>
     </div>
@@ -105,8 +111,8 @@ Always organize imports in this exact order:
 
 \`\`\`typescript
 // 1. React and third-party modules (node_modules)
-import { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useEffect, useState } from 'react';
 
 // 2. ~shared alias imports
 import { useApi } from '~shared/hooks';
@@ -121,9 +127,9 @@ import { AuthService } from '~modules/auth';
 // 5. ~ alias imports (app-specific)
 import { config } from '~/config';
 
+import type { User } from '../types';
 // 6. Relative imports
 import { validateEmail } from './validators';
-import type { User } from '../types';
 \`\`\`
 
 ## Function Declarations
@@ -152,6 +158,7 @@ import type { User } from '../types';
 ### Component Naming Convention
 
 **IMPORTANT**: All component names MUST have at least 2 words
+
 - ✅ Correct: \`UiButton\`, \`AuthForm\`, \`UserCard\`, \`DataTable\`, \`ModalDialog\`
 - ❌ Wrong: \`Button\`, \`Form\`, \`Card\`, \`Table\`, \`Modal\`
 
@@ -167,7 +174,7 @@ interface UiButtonProps {
   onClick?: () => void;
 }
 
-function UiButton({ label, variant = 'primary', disabled, onClick }: UiButtonProps): JSX.Element {
+function UiButton({ label, variant = 'primary', disabled, onClick }: UiButtonProps): ReactElement {
   return (
     <button
       type="button"
@@ -196,9 +203,9 @@ export { UiButton };
 // ✅ Correct: Proper cleanup in useEffect
 useEffect(() => {
   const controller = new AbortController();
-  
+
   fetchData(controller.signal);
-  
+
   return () => {
     controller.abort();
   };
@@ -285,8 +292,7 @@ ${projectName}/
 ├── public/              # Static assets
 ├── git-hooks/           # Git hooks (optional)
 ├── package.json
-├── vite.config.ts
-└── tailwind.config.ts
+└── vite.config.ts
 \`\`\`
 
 ## Component Best Practices
@@ -306,17 +312,20 @@ ${projectName}/
 ### Common Tailwind Transition Patterns
 
 **Durations** (use appropriate timing):
+
 - Fast interactions: \`duration-150\` (150ms)
 - Standard: \`duration-200\` or \`duration-300\` (200-300ms)
 - Slower, more deliberate: \`duration-500\` (500ms)
 
 **Easing functions**:
+
 - \`ease-linear\` - Constant speed
 - \`ease-in\` - Starts slow, ends fast (good for exits)
 - \`ease-out\` - Starts fast, ends slow (good for entrances)
 - \`ease-in-out\` - Slow at both ends (good for hover effects)
 
 **Common transition properties**:
+
 - \`transition-opacity\` - Fade effects
 - \`transition-transform\` - Move/scale effects
 - \`transition-colors\` - Color changes
@@ -343,7 +352,8 @@ ${projectName}/
 \`\`\`typescript
 // ✅ Good: Promise syntax for simple operations
 function fetchData(): Promise<Data> {
-  return api.getData()
+  return api
+    .getData()
     .then((response) => response.data)
     .catch((error) => {
       console.error('Failed to fetch data:', error);
@@ -430,7 +440,7 @@ const { mutate, isPending } = useUpdateUser();
 - **Build Tool**: Vite
 - **Styling**: Tailwind CSS
 - **Routing**: React Router
-- **Node Version**: >= 20.10.0
+- **Node Version**: 22.22.2+, 24.15.0+ or 26+
 - **Package Manager**: npm >= 10.2.3
 
 ### Path Aliases
@@ -474,17 +484,20 @@ const { mutate, isPending } = useUpdateUser();
 ## Git Commit Standards
 
 **Commit Messages:**
+
 - Keep messages between **3-100 characters**
 - No strict format required (we use squash merges to main)
 - Write naturally and descriptively
 
 **Examples:**
+
 - ✅ \`fix login redirect issue\`
 - ✅ \`add user authentication\`
 - ✅ \`wip\` (work in progress)
 - ❌ \`ab\` (too short)
 
 **Branch Naming Convention:**
+
 - Format: \`<type>/<ticket-prefix>-<number>\`
 - Allowed types: \`feature\`, \`feat\`, \`fix\`, \`hotfix\`, \`bugfix\`, \`maintenance\`, \`infra\`, \`epic\`
 - Examples:
@@ -529,4 +542,3 @@ This project uses:
 Always prioritize code quality, type safety, accessibility, and maintainability!
 `;
 }
-

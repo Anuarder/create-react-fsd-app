@@ -22,7 +22,7 @@ coverage/
 
 # Build
 node_modules/
-bun.lockb
+bun.lock
 
 # Git
 .git/

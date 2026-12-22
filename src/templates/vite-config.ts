@@ -24,11 +24,10 @@ export default defineConfig(({ mode }) => {
       outDir: BUILD_OUT_DIR,
       emptyOutDir: true,
       sourcemap: isDev,
-      minify: !isDev ? 'terser' : false,
-      terserOptions: {
-        compress: {
-          drop_console: !isDev,
-          drop_debugger: !isDev,
+      minify: !isDev,
+      rolldownOptions: {
+        output: {
+          minify: !isDev && { compress: { dropConsole: true, dropDebugger: true } },
         },
       },
     },

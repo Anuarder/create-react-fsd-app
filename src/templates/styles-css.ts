@@ -1,5 +1,5 @@
 export function generateStylesCss(): string {
-  return `@import "tailwindcss" source("../../");
+  return `@import 'tailwindcss' source('../../');
 `;
 }
 

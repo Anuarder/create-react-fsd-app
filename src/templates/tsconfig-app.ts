@@ -1,47 +1,42 @@
 export function generateTsConfigApp(): string {
-  return JSON.stringify(
-    {
-      compilerOptions: {
-        tsBuildInfoFile: './node_modules/.tmp/tsconfig.app.tsbuildinfo',
-        target: 'ES2020',
-        useDefineForClassFields: true,
-        lib: ['ES2020', 'DOM', 'DOM.Iterable'],
-        module: 'ESNext',
-        skipLibCheck: true,
+  return `{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "types": ["vitest/globals"],
+    "skipLibCheck": true,
 
-        /* Bundler mode */
-        moduleResolution: 'bundler',
-        allowImportingTsExtensions: true,
-        isolatedModules: true,
-        moduleDetection: 'force',
-        noEmit: true,
-        jsx: 'react-jsx',
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
 
-        /* Linting */
-        strict: true,
-        noUnusedLocals: true,
-        noUnusedParameters: true,
-        noFallthroughCasesInSwitch: true,
-        noUncheckedIndexedAccess: true,
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
 
-        /* Paths */
-        baseUrl: '.',
-        paths: {
-          '~/*': ['./src/*'],
-          '~app': ['./src/app'],
-          '~app/*': ['./src/app/*'],
-          '~shared': ['./src/shared'],
-          '~shared/*': ['./src/shared/*'],
-          '~entities': ['./src/entities'],
-          '~entities/*': ['./src/entities/*'],
-          '~modules': ['./src/modules'],
-          '~modules/*': ['./src/modules/*'],
-        },
-      },
-      include: ['src/**/*'],
-    },
-    null,
-    2
-  );
+    /* Paths */
+    "paths": {
+      "~/*": ["./src/*"],
+      "~app": ["./src/app"],
+      "~app/*": ["./src/app/*"],
+      "~shared": ["./src/shared"],
+      "~shared/*": ["./src/shared/*"],
+      "~entities": ["./src/entities"],
+      "~entities/*": ["./src/entities/*"],
+      "~modules": ["./src/modules"],
+      "~modules/*": ["./src/modules/*"]
+    }
+  },
+  "include": ["src/**/*"]
 }
-
+`;
+}

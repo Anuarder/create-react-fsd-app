@@ -110,7 +110,7 @@ export function generatePostCheckoutHook(ticketPrefix: string): string {
 #
 # Git Hook: post-checkout
 # Validates branch names when creating new branches
-# If invalid, deletes the branch and switches back to previous branch
+# If invalid, switches back to the previous branch and deletes the new one if it has no commits
 #
 
 # Arguments from git:
@@ -186,9 +186,13 @@ if ! echo "$BRANCH_NAME" | grep -qE "$PATTERN"; then
     echo "⚠️  Switching back to: $PREV_BRANCH"
     git checkout -q "$PREV_BRANCH" 2>/dev/null
 
-    # Delete the invalid branch
-    git branch -D "$BRANCH_NAME" 2>/dev/null
-    echo "🗑️  Deleted invalid branch: $BRANCH_NAME"
+    # -d (not -D) keeps a branch that has commits of its own
+    if git branch -d "$BRANCH_NAME" 2>/dev/null; then
+      echo "🗑️  Deleted invalid branch: $BRANCH_NAME"
+    else
+      echo "⚠️  Kept the branch because it has unmerged commits. Rename it:"
+      echo "  git branch -m $BRANCH_NAME <type>/${ticketPrefix}-<number>"
+    fi
   else
     echo "⚠️  Please delete this branch manually:"
     echo "  git checkout <previous-branch>"
@@ -295,3 +299,47 @@ echo "✅ All checks passed!"
 `;
 }
 
+function generateBranchNamingSection(ticketPrefix: string): string {
+  return `
+## Branch Naming Convention
+
+Format: \`<type>/${ticketPrefix}-<number>\`
+
+Allowed types:
+
+- feature (or feat)
+- fix (or hotfix or bugfix)
+- maintenance
+- infra
+- epic
+
+Examples:
+
+- ✅ \`feature/${ticketPrefix}-123\`
+- ✅ \`fix/${ticketPrefix}-456\`
+- ❌ \`my-feature\` (invalid)
+`;
+}
+
+export function generateGitHooksReadme(ticketPrefix?: string): string {
+  return `# Git Hooks
+
+This directory contains git hooks for the project.
+
+## Setup
+
+To activate the git hooks:
+
+\`\`\`bash
+git config core.hooksPath git-hooks
+chmod +x git-hooks/*
+chmod +x git-hooks/utils/*
+\`\`\`
+
+## Available Hooks
+
+- \`commit-msg\` - Validates commit message length (3-100 characters)
+- \`pre-commit\` - Runs linting and formatting on staged files
+- \`post-checkout\` - ${ticketPrefix ? 'Validates branch naming convention' : 'Placeholder for future extensions'}
+${ticketPrefix ? generateBranchNamingSection(ticketPrefix) : ''}`;
+}

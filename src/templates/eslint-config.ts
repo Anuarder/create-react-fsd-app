@@ -1,9 +1,8 @@
 export function generateEslintConfig(): string {
-  return `import js from '@eslint/js';
+  return `import eslintReact from '@eslint-react/eslint-plugin';
+import js from '@eslint/js';
 import pluginVitest from '@vitest/eslint-plugin';
 import checkFile from 'eslint-plugin-check-file';
-import pluginReact from 'eslint-plugin-react';
-import pluginReactHooks from 'eslint-plugin-react-hooks';
 import pluginReactRefresh from 'eslint-plugin-react-refresh';
 import { defineConfig } from 'eslint/config';
 import globals from 'globals';
@@ -18,28 +17,20 @@ export default defineConfig(
   {
     name: 'app/files-to-lint',
     files: ['**/*.{ts,tsx}'],
-    extends: [js.configs.recommended, tseslint.configs.recommended],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      eslintReact.configs['recommended-typescript'],
+    ],
     languageOptions: {
-      ecmaVersion: 2020,
       globals: globals.browser,
     },
     plugins: {
-      react: pluginReact,
-      'react-hooks': pluginReactHooks,
       'react-refresh': pluginReactRefresh,
-    },
-    settings: {
-      react: {
-        version: 'detect',
-      },
     },
     rules: {
       // React rules
-      ...pluginReact.configs.flat.recommended.rules,
-      ...pluginReactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
 
       // TypeScript rules
       '@typescript-eslint/no-unused-vars': [
@@ -53,7 +44,6 @@ export default defineConfig(
 
       // General rules
       curly: ['error', 'all'],
-      'nonblock-statement-body-position': ['error', 'below'],
     },
   },
 
