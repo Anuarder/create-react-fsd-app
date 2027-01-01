@@ -25,6 +25,6 @@ modules/
 - Other code imports a module only through its \`index.ts\`
 - A business object that several modules need lives in \`src/entities/\`
 
-All rules with a full example: \`.claude/skills/modular-fsd/SKILL.md\`.
+ESLint checks these rules, see \`eslint.boundaries.js\`. All rules with a full example: \`.claude/skills/modular-fsd/SKILL.md\`.
 `;
 }

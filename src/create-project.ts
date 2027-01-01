@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { generateClaudeRules } from './templates/claude-rules';
 import { generateCleanCodeSkill } from './templates/clean-code-skill';
 import { generateEnvFile, generateEnvTemplate } from './templates/env';
+import { generateEslintBoundaries } from './templates/eslint-boundaries';
 import { generateEslintConfig } from './templates/eslint-config';
 import {
   generateCommitMsgHook,
@@ -55,6 +56,7 @@ function getProjectFiles(projectName: string): ProjectFiles {
     '.npmrc': generateNpmrc(),
     '.prettierrc': generatePrettierConfig(),
     'eslint.config.js': generateEslintConfig(),
+    'eslint.boundaries.js': generateEslintBoundaries(),
     'tsconfig.json': generateTsConfig(),
     'tsconfig.app.json': generateTsConfigApp(),
     'tsconfig.node.json': generateTsConfigNode(),

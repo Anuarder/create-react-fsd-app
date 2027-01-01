@@ -78,6 +78,7 @@ create-react-fsd-app/
 │   └── templates/            # Template generators
 │       ├── clean-code-skill/  # Clean code skill (plain Markdown)
 │       ├── modular-fsd-skill/ # Architecture skill (plain Markdown)
+│       ├── eslint-boundaries.ts # Import rules of the architecture
 │       ├── package-json.ts    # Package.json template
 │       ├── vite-config.ts     # Vite config template
 │       ├── react/             # React-specific templates
