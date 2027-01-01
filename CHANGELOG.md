@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### ✨ Added
 
 - `clean-code` skill for Claude Code in `.claude/skills/clean-code`
+- `modular-fsd` skill in `.claude/skills/modular-fsd`: the architecture rules with a full example module
 - Example test for the routes provider, so `npm test` passes in a new project
 - Typed environment variables in `src/vite-env.d.ts`
 - `bun run test:smoke` generates a project and runs its checks; CI uses it too
@@ -24,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `eslint-plugin-react` and `eslint-plugin-react-hooks` replaced with `@eslint-react/eslint-plugin`: the first one does not support ESLint 10, the new one covers both
 - Production builds are minified with Vite's built-in minifier instead of Terser
 - Generated files follow the generated Prettier config
+- The architecture section of `CLAUDE.md` is now a summary that points to the `modular-fsd` skill
 
 ### 🐛 Fixed
 
@@ -34,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🗑️ Removed
 
+- `src/shared/index.ts`: import a segment such as `~shared/config` instead
 - `tailwind.config.ts` (Tailwind CSS 4 does not read it), `terser`, `eslint-plugin-import` (was not used)
 - `legacy-peer-deps` from `.npmrc`: there are no peer dependency conflicts left
 

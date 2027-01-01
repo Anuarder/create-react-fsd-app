@@ -1,39 +1,30 @@
 export function generateModulesReadme(): string {
   return `# Modules
 
-This directory contains feature modules following Feature-Sliced Design architecture.
-
-## Structure
-
-Each module should contain:
-
-- \`features/\` - User-facing features and scenarios
-- \`pages/\` - Page components for routing
-- \`entities/\` - Module-specific business entities (optional)
-
-## Example Module Structure
+Each folder here is a module: one business area with its own Feature-Sliced Design layers and a public API.
 
 \`\`\`
 modules/
 └── auth/
-    ├── features/
-    │   └── sign-in/
-    │       ├── ui/
-    │       │   └── SignInForm.tsx
-    │       └── index.ts
-    ├── pages/
+    ├── pages/          # Screens
     │   └── sign-in/
     │       ├── ui/
     │       │   └── SignInPage.tsx
     │       └── index.ts
-    └── index.ts
+    ├── features/       # User actions
+    │   └── sign-in/
+    │       ├── ui/
+    │       │   └── SignInForm.tsx
+    │       └── index.ts
+    ├── entities/       # Business objects of this module (optional)
+    ├── shared/         # Helpers of this module (optional)
+    └── index.ts        # Public API of the module
 \`\`\`
 
-## Guidelines
+- Inside a module, imports go down: \`pages\` → \`features\` → \`entities\` → \`shared\`
+- Other code imports a module only through its \`index.ts\`
+- A business object that several modules need lives in \`src/entities/\`
 
-- Keep modules independent and self-contained
-- Export public API through index.ts files
-- Follow kebab-case for folder names
-- Follow PascalCase for React component files
+All rules with a full example: \`.claude/skills/modular-fsd/SKILL.md\`.
 `;
 }

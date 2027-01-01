@@ -1,6 +1,6 @@
 # Frontend architecture
 
-Defaults for splitting UI code. The project's own architecture rules override them — read the Feature-Sliced Design section of `CLAUDE.md` first.
+Defaults for splitting UI code. The project's own architecture rules override them — for where code goes and what it may import, read the `modular-fsd` skill first.
 
 ## Layers
 
