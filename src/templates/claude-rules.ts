@@ -121,13 +121,19 @@ import { UiButton } from '~shared/ui';
 // 3. ~entities alias imports
 import { UserCard } from '~entities/user';
 
-// 4. ~modules alias imports
+// 4. ~features alias imports
+import { AddToFavorites } from '~features/add-to-favorites';
+
+// 5. ~modules alias imports
 import { SignInForm } from '~modules/auth';
 
-// 5. ~app and ~ alias imports (only in src/app)
+// 6. ~pages alias imports
+import { DashboardPage } from '~pages/dashboard';
+
+// 7. ~app and ~ alias imports (only in src/app)
 import { RoutesProvider } from '~app/providers';
 
-// 6. Relative imports
+// 8. Relative imports
 import { validateEmail } from '../model/validate-email';
 \`\`\`
 
@@ -261,14 +267,15 @@ for (const item of items) process(item);
 
 ## Architecture: Modular FSD
 
-Modular architecture combined with Feature-Sliced Design: \`src/modules/\` is split by business area, and every module has its own FSD layers and a public API.
+Modular architecture combined with Feature-Sliced Design. The module is the center: \`src/modules/\` is split by business area, and every module has its own FSD layers and a public API. The same layers on the product level hold what no single module owns.
 
 The rules live in the \`modular-fsd\` skill: \`.claude/skills/modular-fsd/SKILL.md\`. Use it whenever you add, move, split or import code in \`src/\`. If the skill and this file disagree, this file wins. The essentials:
 
-- Dependencies point down: \`app\` → \`modules\` → \`entities\` → \`shared\`, and inside a module \`pages\` → \`features\` → \`entities\`
-- Slices of one layer do not import each other
+- Dependencies point down: \`app\` → \`pages\` → \`modules\` → \`features\` → \`entities\` → \`shared\`, and inside a module \`pages\` → \`features\` → \`entities\` → \`shared\`
+- Modules do not import each other, and neither do slices of one layer
+- A screen that combines several modules lives in \`src/pages\`. What two modules need lives in \`src/features\`, \`src/entities\` or \`src/shared\`
 - Code outside a module, entity or slice imports it only through its \`index.ts\`
-- Code starts next to its only user and moves down when a second one appears
+- Code starts in the module, next to its only user, and moves when a second one appears
 - ESLint checks the imports (\`eslint.boundaries.js\`). When it fails, move the code, do not disable the rule
 
 ## Component Best Practices
@@ -424,8 +431,10 @@ const { mutate, isPending } = useUpdateUser();
 - \`~\` - Source root directory
 - \`~app\` - App directory
 - \`~shared\` - Shared modules
-- \`~entities\` - Business entities
+- \`~entities\` - Business objects that several modules need
+- \`~features\` - Actions and blocks that several modules need
 - \`~modules\` - Modules by business area
+- \`~pages\` - Screens that combine several modules
 
 ## When Creating New Files
 

@@ -8,7 +8,16 @@ export function generatePrettierConfig(): string {
   "trailingComma": "es5",
   "importOrderSeparation": true,
   "importOrderSortSpecifiers": true,
-  "importOrder": ["<THIRD_PARTY_MODULES>", "^~shared", "^~entities", "^~modules", "^~", "^[./]"],
+  "importOrder": [
+    "<THIRD_PARTY_MODULES>",
+    "^~shared",
+    "^~entities",
+    "^~features",
+    "^~modules",
+    "^~pages",
+    "^~",
+    "^[./]"
+  ],
   "singleAttributePerLine": false,
   "tailwindStylesheet": "./src/app/css/styles.css",
   "plugins": ["@trivago/prettier-plugin-sort-imports", "prettier-plugin-tailwindcss"]

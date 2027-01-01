@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `clean-code` skill for Claude Code in `.claude/skills/clean-code`
 - `modular-fsd` skill in `.claude/skills/modular-fsd`: the architecture rules with a full example module
 - `eslint.boundaries.js`: ESLint checks the imports between layers, slices and modules
+- Product level layers `src/pages` (screens that combine several modules) and `src/features` (actions and blocks that several modules need), with the aliases `~pages` and `~features`
 - Example test for the routes provider, so `npm test` passes in a new project
 - Typed environment variables in `src/vite-env.d.ts`
 - `bun run test:smoke` generates a project and runs its checks; CI uses it too

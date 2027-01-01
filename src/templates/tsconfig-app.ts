@@ -32,8 +32,12 @@ export function generateTsConfigApp(): string {
       "~shared/*": ["./src/shared/*"],
       "~entities": ["./src/entities"],
       "~entities/*": ["./src/entities/*"],
+      "~features": ["./src/features"],
+      "~features/*": ["./src/features/*"],
       "~modules": ["./src/modules"],
-      "~modules/*": ["./src/modules/*"]
+      "~modules/*": ["./src/modules/*"],
+      "~pages": ["./src/pages"],
+      "~pages/*": ["./src/pages/*"]
     }
   },
   "include": ["src/**/*"]

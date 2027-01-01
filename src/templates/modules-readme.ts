@@ -11,7 +11,7 @@ modules/
     │       ├── ui/
     │       │   └── SignInPage.tsx
     │       └── index.ts
-    ├── features/       # User actions
+    ├── features/       # User actions and ready blocks
     │   └── sign-in/
     │       ├── ui/
     │       │   └── SignInForm.tsx
@@ -23,7 +23,9 @@ modules/
 
 - Inside a module, imports go down: \`pages\` → \`features\` → \`entities\` → \`shared\`
 - Other code imports a module only through its \`index.ts\`
-- A business object that several modules need lives in \`src/entities/\`
+- Modules do not import each other
+- A screen that combines several modules lives in \`src/pages/\`
+- What several modules need lives in \`src/features/\` (actions and blocks), \`src/entities/\` (business objects) or \`src/shared/\`
 
 ESLint checks these rules, see \`eslint.boundaries.js\`. All rules with a full example: \`.claude/skills/modular-fsd/SKILL.md\`.
 `;

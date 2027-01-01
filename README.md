@@ -10,10 +10,17 @@ Get started with a production-ready React app featuring TypeScript, Vite, TanSta
 
 ## Why modular FSD?
 
-The project combines modular architecture with [Feature-Sliced Design (FSD)](https://feature-sliced.design/). The app is split into modules by business area, and every module has its own FSD layers (`pages`, `features`, `entities`) and a public API in `index.ts`. This gives you:
+The project combines modular architecture with [Feature-Sliced Design (FSD)](https://feature-sliced.design/). The module is the center: the app is split into modules by business area, and every module has its own FSD layers (`pages`, `features`, `entities`, `shared`) and a public API in `index.ts`. The same layers on the product level hold what no single module owns:
+
+```
+app → pages → modules → features → entities → shared
+                 └─ pages → features → entities → shared
+```
+
+This gives you:
 
 - 📦 **Clear project structure** - Easy to navigate and understand
-- 🔒 **Isolation** - Modules see only each other's public API, features don't depend on each other
+- 🔒 **Isolation** - Modules don't import each other, the rest of the app sees only their public API
 - 🎯 **Scalability** - Grows with your project without becoming messy
 - 👥 **Team collaboration** - Multiple developers can work without conflicts
 - 🧪 **Testability** - Well-structured code is easier to test
@@ -210,8 +217,12 @@ The project comes with pre-configured path aliases:
 - `~` - Source root (`./src`)
 - `~app` - App directory (`./src/app`)
 - `~shared` - Shared modules (`./src/shared`)
-- `~entities` - Business entities (`./src/entities`)
+- `~entities` - Business objects that several modules need (`./src/entities`)
+- `~features` - Actions and blocks that several modules need (`./src/features`)
 - `~modules` - Modules by business area (`./src/modules`)
+- `~pages` - Screens that combine several modules (`./src/pages`)
+
+`src/features` and `src/pages` are not generated: create them when the first file appears.
 
 Example:
 ```typescript
@@ -290,7 +301,7 @@ Runs ESLint and Prettier on staged files
 
 ### How is this different from standard Feature-Sliced Design?
 
-In standard [FSD](https://feature-sliced.design/), `pages` and `features` are top-level folders. Here they live inside modules, so everything about one business area is in one folder. The import rule and the public API rule stay the same. See `.claude/skills/modular-fsd/SKILL.md` in the generated project for all the rules. `npm run lint` checks the imports: the rules are in `eslint.boundaries.js`, built on [eslint-plugin-boundaries](https://www.jsboundaries.dev/).
+Standard [FSD](https://feature-sliced.design/) starts from the page: code stays in a page and moves down when a second page needs it. Here the module takes that role. Pages and features live inside a module, so everything about one business area is in one folder. Code moves to the product level when a second module needs it, and a screen that combines several modules is a page on the product level. The import rule and the public API rule stay the same. See `.claude/skills/modular-fsd/SKILL.md` in the generated project for all the rules. `npm run lint` checks the imports: the rules are in `eslint.boundaries.js`, built on [eslint-plugin-boundaries](https://www.jsboundaries.dev/).
 
 ### Can I use this with an existing project?
 
@@ -302,7 +313,7 @@ The generated project includes opinionated choices for best practices. However, 
 
 ### What's the difference between `entities` and `modules`?
 
-- **entities** - Business objects that several modules need (e.g., User, Product)
+- **entities** - Business objects that several modules need (e.g., User, Product). Modules import them, they know nothing about modules
 - **modules** - Self-contained business areas with their own pages and features (e.g., auth module with login/register). A module can have its own `entities` for objects that nobody else needs
 
 ### Can I customize the generated project structure?
