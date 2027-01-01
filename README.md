@@ -8,19 +8,19 @@
 
 Get started with a production-ready React app featuring TypeScript, Vite, TanStack Query, Tailwind CSS, and comprehensive tooling in seconds!
 
-## Why Feature-Sliced Design?
+## Why modular FSD?
 
-[Feature-Sliced Design (FSD)](https://feature-sliced.design/) is an architectural methodology for frontend projects that provides:
+The project combines modular architecture with [Feature-Sliced Design (FSD)](https://feature-sliced.design/). The app is split into modules by business area, and every module has its own FSD layers (`pages`, `features`, `entities`) and a public API in `index.ts`. This gives you:
 
 - 📦 **Clear project structure** - Easy to navigate and understand
-- 🔒 **Isolation** - Features don't depend on each other
+- 🔒 **Isolation** - Modules see only each other's public API, features don't depend on each other
 - 🎯 **Scalability** - Grows with your project without becoming messy
 - 👥 **Team collaboration** - Multiple developers can work without conflicts
 - 🧪 **Testability** - Well-structured code is easier to test
 
 ## Features
 
-- 🎨 **Feature-Sliced Design** architecture out of the box
+- 🎨 **Modular Feature-Sliced Design** architecture out of the box
 - ⚡ **Vite** for blazing fast development
 - 🎯 **TypeScript** with strict configuration
 - 🎨 **Tailwind CSS** for styling
@@ -30,7 +30,7 @@ Get started with a production-ready React app featuring TypeScript, Vite, TanSta
 - 📏 **ESLint** with comprehensive rules
 - 💅 **Prettier** with import sorting
 - 🪝 **Optional Git Hooks** for branch naming and commit validation
-- 🤖 **AI-ready** - `CLAUDE.md` project rules and a `clean-code` skill for Claude Code
+- 🤖 **AI-ready** - `CLAUDE.md` project rules, `modular-fsd` and `clean-code` skills for Claude Code
 
 ## Quick Start
 
@@ -106,7 +106,10 @@ my-app/
 ├── CLAUDE.md                    # AI coding rules and standards
 ├── .claude/
 │   └── skills/
-│       └── clean-code/          # Clean code skill for Claude Code
+│       ├── clean-code/          # Clean code skill for Claude Code
+│       │   ├── SKILL.md
+│       │   └── references/
+│       └── modular-fsd/         # Architecture skill for Claude Code
 │           ├── SKILL.md
 │           └── references/
 ├── .gitignore
@@ -149,7 +152,6 @@ my-app/
     ├── modules/
     │   └── README.md
     └── shared/
-        ├── index.ts
         ├── api/
         │   └── .gitkeep
         ├── assets/
@@ -208,12 +210,13 @@ The project comes with pre-configured path aliases:
 - `~app` - App directory (`./src/app`)
 - `~shared` - Shared modules (`./src/shared`)
 - `~entities` - Business entities (`./src/entities`)
-- `~modules` - Feature modules (`./src/modules`)
+- `~modules` - Modules by business area (`./src/modules`)
 
 Example:
 ```typescript
 import { env } from '~shared/config';
-import { UserCard } from '~modules/user';
+import { UserCard } from '~entities/user';
+import { SignInPage } from '~modules/auth';
 ```
 
 ## Coding Standards
@@ -228,9 +231,14 @@ The generated project includes comprehensive coding standards in `CLAUDE.md`:
 - **TypeScript**: Strict mode with explicit return types
 - **Testing**: Vitest with React Testing Library
 
-### Clean code skill
+### Claude Code skills
 
-The project also ships a [Claude Code skill](https://code.claude.com/docs/en/skills) in `.claude/skills/clean-code`. Claude uses it on its own when it writes or reviews code, or you can call it with `/clean-code`. If the skill and `CLAUDE.md` disagree, `CLAUDE.md` wins.
+The project also ships two [Claude Code skills](https://code.claude.com/docs/en/skills) in `.claude/skills`. Claude uses them on its own, or you can call them by name:
+
+- `/modular-fsd` - the architecture: where code goes, what it may import, how to write a public API and how modules use each other, with a full example module
+- `/clean-code` - how to write simple, readable code
+
+If a skill and `CLAUDE.md` disagree, `CLAUDE.md` wins.
 
 ## Git Hooks (Optional)
 
@@ -274,14 +282,14 @@ Runs ESLint and Prettier on staged files
 | State Management | ✅ Pre-configured | ❌ | ❌ | ❌ |
 | Path Aliases | ✅ | ❌ | ⚠️ Manual | ✅ |
 | Git Hooks | ✅ Optional | ❌ | ❌ | ❌ |
-| Coding Standards | ✅ CLAUDE.md + clean-code skill | ❌ | ❌ | ❌ |
+| Coding Standards | ✅ CLAUDE.md + 2 skills | ❌ | ❌ | ❌ |
 | Architecture Guide | ✅ | ❌ | ❌ | ⚠️ App Router |
 
 ## FAQ
 
-### What is Feature-Sliced Design?
+### How is this different from standard Feature-Sliced Design?
 
-Feature-Sliced Design is an architectural methodology that organizes code by features and layers, making it easier to scale and maintain large applications. [Learn more](https://feature-sliced.design/)
+In standard [FSD](https://feature-sliced.design/), `pages` and `features` are top-level folders. Here they live inside modules, so everything about one business area is in one folder. The import rule and the public API rule stay the same. See `.claude/skills/modular-fsd/SKILL.md` in the generated project for all the rules.
 
 ### Can I use this with an existing project?
 
@@ -293,8 +301,8 @@ The generated project includes opinionated choices for best practices. However, 
 
 ### What's the difference between `entities` and `modules`?
 
-- **entities** - Shared business entities used across multiple features (e.g., User, Product)
-- **modules** - Self-contained feature modules with their own pages and features (e.g., auth module with login/register)
+- **entities** - Business objects that several modules need (e.g., User, Product)
+- **modules** - Self-contained business areas with their own pages and features (e.g., auth module with login/register). A module can have its own `entities` for objects that nobody else needs
 
 ### Can I customize the generated project structure?
 

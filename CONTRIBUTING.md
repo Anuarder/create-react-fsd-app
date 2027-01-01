@@ -76,11 +76,12 @@ create-react-fsd-app/
 │   ├── index.ts              # CLI entry point (prompts)
 │   ├── create-project.ts     # List of generated files
 │   └── templates/            # Template generators
-│       ├── clean-code-skill/ # Clean code skill (plain Markdown)
-│       ├── package-json.ts   # Package.json template
-│       ├── vite-config.ts    # Vite config template
-│       ├── react/            # React-specific templates
-│       └── shared/           # Shared templates
+│       ├── clean-code-skill/  # Clean code skill (plain Markdown)
+│       ├── modular-fsd-skill/ # Architecture skill (plain Markdown)
+│       ├── package-json.ts    # Package.json template
+│       ├── vite-config.ts     # Vite config template
+│       ├── react/             # React-specific templates
+│       └── shared/            # Shared templates
 ├── scripts/
 │   └── smoke-test.ts         # Generates a project and runs its checks
 ├── dist/                     # Compiled output (gitignored)
