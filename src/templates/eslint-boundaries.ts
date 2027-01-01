@@ -3,20 +3,32 @@ export function generateEslintBoundaries(): string {
 import { join } from 'node:path';
 
 // Import rules of the modular FSD architecture: .claude/skills/modular-fsd/SKILL.md
-const SLICES = ['page', 'feature', 'module-entity', 'entity'];
+
+// What a layer can import from the product level and from the layers of its own module
+const ALLOWED_IMPORTS = {
+  app: { product: ['page', 'module', 'feature', 'entity', 'shared'] },
+  page: { product: ['module', 'feature', 'entity', 'shared'] },
+  feature: { product: ['entity', 'shared'] },
+  entity: { product: ['shared'] },
+
+  module: { ownModule: ['module-page', 'module-feature', 'module-entity', 'module-shared'] },
+  'module-page': {
+    product: ['feature', 'entity', 'shared'],
+    ownModule: ['module-feature', 'module-entity', 'module-shared'],
+  },
+  'module-feature': {
+    product: ['feature', 'entity', 'shared'],
+    ownModule: ['module-entity', 'module-shared'],
+  },
+  'module-entity': { product: ['entity', 'shared'], ownModule: ['module-shared'] },
+  'module-shared': { product: ['shared'] },
+};
+
+const MODULE_LAYERS = ['module-page', 'module-feature', 'module-entity', 'module-shared'];
+const SLICES = ['page', 'feature', 'entity', 'module-page', 'module-feature', 'module-entity'];
 
 const SAME_MODULE = { module: '{{ from.element.captured.module }}' };
 const ANOTHER_MODULE = { module: '!{{ from.element.captured.module }}' };
-
-const TO_ANOTHER_MODULE = { to: { element: { type: 'module', captured: ANOTHER_MODULE } } };
-
-function toLayers(types) {
-  return { to: { element: { type: types } } };
-}
-
-function toModuleLayers(types) {
-  return { to: { element: { type: types, captured: SAME_MODULE } } };
-}
 
 const layerImports = {
   name: 'app/boundaries',
@@ -33,12 +45,14 @@ const layerImports = {
     'boundaries/root-path': import.meta.dirname,
     'boundaries/elements': [
       { type: 'app', pattern: 'src/app' },
-      { type: 'page', pattern: 'src/modules/*/pages/*', capture: ['module', 'slice'] },
-      { type: 'feature', pattern: 'src/modules/*/features/*', capture: ['module', 'slice'] },
-      { type: 'module-entity', pattern: 'src/modules/*/entities/*', capture: ['module', 'slice'] },
+      { type: 'page', pattern: 'src/pages/*' },
+      { type: 'module-page', pattern: 'src/modules/*/pages/*', capture: ['module'] },
+      { type: 'module-feature', pattern: 'src/modules/*/features/*', capture: ['module'] },
+      { type: 'module-entity', pattern: 'src/modules/*/entities/*', capture: ['module'] },
       { type: 'module-shared', pattern: 'src/modules/*/shared', capture: ['module'] },
       { type: 'module', pattern: 'src/modules/*', capture: ['module'] },
-      { type: 'entity', pattern: 'src/entities/*', capture: ['slice'] },
+      { type: 'feature', pattern: 'src/features/*' },
+      { type: 'entity', pattern: 'src/entities/*' },
       { type: 'shared', pattern: 'src/shared' },
     ].map((element) => ({ ...element, partialMatch: false })),
   },
@@ -53,57 +67,30 @@ const layerImports = {
         checkInternals: true,
         // The last matching policy wins
         policies: [
-          // Which layers a layer can import
-          {
-            from: { element: { type: 'app' } },
-            allow: toLayers(['module', 'entity', 'shared']),
-          },
-          {
-            from: { element: { type: 'module' } },
-            allow: toModuleLayers(['page', 'feature', 'module-entity', 'module-shared']),
-          },
-          {
-            from: { element: { type: 'page' } },
+          ...Object.entries(ALLOWED_IMPORTS).map(([layer, { product = [], ownModule = [] }]) => ({
+            from: { element: { type: layer } },
             allow: [
-              toModuleLayers(['feature', 'module-entity', 'module-shared']),
-              toLayers(['entity', 'shared']),
-              TO_ANOTHER_MODULE,
+              { to: { element: { type: product } } },
+              { to: { element: { type: ownModule, captured: SAME_MODULE } } },
             ],
-          },
-          {
-            from: { element: { type: 'feature' } },
-            allow: [
-              toModuleLayers(['module-entity', 'module-shared']),
-              toLayers(['entity', 'shared']),
-              TO_ANOTHER_MODULE,
-            ],
-          },
-          {
-            from: { element: { type: 'module-entity' } },
-            allow: [toModuleLayers(['module-shared']), toLayers(['entity', 'shared'])],
-          },
-          {
-            from: { element: { type: ['module-shared', 'entity'] } },
-            allow: toLayers(['shared']),
-          },
-
-          // How to import them
+          })),
           {
             disallow: {
-              to: { element: { type: ['module', 'entity', 'shared'] } },
-              dependency: { source: '!~{modules,entities,shared}/**' },
+              to: { element: { type: ['page', 'module', 'feature', 'entity', 'shared'] } },
+              dependency: { source: '!~{pages,modules,features,entities,shared}/**' },
             },
-            message: 'Use an alias here: "~modules/*", "~entities/*" or "~shared/*".',
+            message: 'Use an alias here, for example "~entities/user" or "~shared/api".',
           },
           {
             from: { element: { type: SLICES } },
             disallow: { to: { element: { type: '{{ from.element.types.[0] }}' } } },
-            message: 'Slices of one layer do not import each other: combine them one layer up.',
+            message:
+              'Slices of one layer do not import each other: combine them one layer up, or move the common part down.',
           },
           {
             disallow: [
               { to: { element: { type: ['module', ...SLICES], fileInternalPath: '!index.ts' } } },
-              { dependency: { source: '~{modules,entities}/*/*/**' } },
+              { dependency: { source: '~{pages,modules,features,entities}/*/*/**' } },
             ],
             message: 'Import from the public API (index.ts) of the module or slice.',
           },
@@ -112,6 +99,14 @@ const layerImports = {
               to: { element: { type: 'shared', fileInternalPath: '!{**/index.ts,assets/**}' } },
             },
             message: 'Import a segment of shared, for example "~shared/api".',
+          },
+          {
+            from: { element: { type: ['module', ...MODULE_LAYERS] } },
+            disallow: {
+              to: { element: { type: ['module', ...MODULE_LAYERS], captured: ANOTHER_MODULE } },
+            },
+            message:
+              'Modules do not import each other: combine them in src/pages, or move the common part to src/features or src/entities.',
           },
           { allow: { dependency: { relationship: { to: 'internal' } } } },
           {

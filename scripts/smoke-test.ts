@@ -12,11 +12,13 @@ const CHECKS = [
   'npm run test:coverage',
 ];
 
-/** Files of a module, and an import that skips its public API. */
-const BOUNDARY_VIOLATION = {
+/** Two modules, an import that skips a public API, and a module that imports the other one. */
+const BOUNDARY_VIOLATIONS = {
   'src/modules/orders/index.ts': "export { orderTotal } from './entities/order';\n",
   'src/modules/orders/entities/order/index.ts': 'export const orderTotal = 1;\n',
   'src/app/violation.ts': "export { orderTotal } from '~modules/orders/entities/order';\n",
+  'src/modules/billing/features/pay/violation.ts':
+    "export { orderTotal } from '~modules/orders';\n",
 };
 
 async function runCheck(command: string, cwd: string): Promise<boolean> {
@@ -33,7 +35,7 @@ async function runCheck(command: string, cwd: string): Promise<boolean> {
 }
 
 async function checkBoundariesAreEnforced(projectDir: string): Promise<boolean> {
-  for (const [path, content] of Object.entries(BOUNDARY_VIOLATION)) {
+  for (const [path, content] of Object.entries(BOUNDARY_VIOLATIONS)) {
     await mkdir(dirname(join(projectDir, path)), { recursive: true });
     await writeFile(join(projectDir, path), content);
   }
@@ -46,9 +48,10 @@ async function checkBoundariesAreEnforced(projectDir: string): Promise<boolean> 
     messages.map(({ ruleId }) => `${ruleId} in ${filePath}`)
   );
   const hasPassed =
-    errors.length === 1 && /^boundaries\/dependencies in .*violation\.ts$/.test(errors[0] ?? '');
+    errors.length === 2 &&
+    errors.every((error) => /^boundaries\/dependencies in .*violation\.ts$/.test(error));
 
-  console.log(`${hasPassed ? '✅' : '❌'} ESLint rejects an import that skips a public API`);
+  console.log(`${hasPassed ? '✅' : '❌'} ESLint rejects imports that break the architecture`);
 
   if (!hasPassed) {
     console.log(errors);
