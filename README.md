@@ -27,7 +27,7 @@ The project combines modular architecture with [Feature-Sliced Design (FSD)](htt
 - 🔄 **TanStack Query** for server state management
 - 🐻 **Zustand** ready for client state
 - 🧪 **Vitest** for testing
-- 📏 **ESLint** with comprehensive rules
+- 📏 **ESLint** with comprehensive rules, including the import rules of the architecture
 - 💅 **Prettier** with import sorting
 - 🪝 **Optional Git Hooks** for branch naming and commit validation
 - 🤖 **AI-ready** - `CLAUDE.md` project rules, `modular-fsd` and `clean-code` skills for Claude Code
@@ -117,6 +117,7 @@ my-app/
 ├── .npmrc                       # NPM configuration
 ├── .prettierrc
 ├── eslint.config.js
+├── eslint.boundaries.js         # Import rules between layers and modules
 ├── tsconfig.json
 ├── tsconfig.app.json
 ├── tsconfig.node.json
@@ -289,7 +290,7 @@ Runs ESLint and Prettier on staged files
 
 ### How is this different from standard Feature-Sliced Design?
 
-In standard [FSD](https://feature-sliced.design/), `pages` and `features` are top-level folders. Here they live inside modules, so everything about one business area is in one folder. The import rule and the public API rule stay the same. See `.claude/skills/modular-fsd/SKILL.md` in the generated project for all the rules.
+In standard [FSD](https://feature-sliced.design/), `pages` and `features` are top-level folders. Here they live inside modules, so everything about one business area is in one folder. The import rule and the public API rule stay the same. See `.claude/skills/modular-fsd/SKILL.md` in the generated project for all the rules. `npm run lint` checks the imports: the rules are in `eslint.boundaries.js`, built on [eslint-plugin-boundaries](https://www.jsboundaries.dev/).
 
 ### Can I use this with an existing project?
 

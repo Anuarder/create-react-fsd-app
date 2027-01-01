@@ -269,6 +269,7 @@ The rules live in the \`modular-fsd\` skill: \`.claude/skills/modular-fsd/SKILL.
 - Slices of one layer do not import each other
 - Code outside a module, entity or slice imports it only through its \`index.ts\`
 - Code starts next to its only user and moves down when a second one appears
+- ESLint checks the imports (\`eslint.boundaries.js\`). When it fails, move the code, do not disable the rule
 
 ## Component Best Practices
 

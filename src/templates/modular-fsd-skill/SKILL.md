@@ -72,6 +72,8 @@ app → modules → entities → shared
 | top-level `entities` | `~shared`                                                              |
 | top-level `shared`   | Nothing above it                                                       |
 
+Pages and features can also import the public API of another module, but only as [the last option](#when-a-module-needs-another-module).
+
 Slices of one layer do not import each other: a feature does not import another feature. Put them together one layer up, in the page.
 
 The form of the path shows whether you cross a border:
@@ -155,26 +157,12 @@ If a mutation returns a business object, its request function lives in the `api`
 
 ## Before finishing
 
-Run these from the project root. Each should print nothing:
+Run `npm run lint`. `eslint.boundaries.js` checks every import in `src`, type imports too: the direction of layers, slices of one layer, public APIs, the form of the path, `export *` and files outside the known layers.
 
-```bash
-# Imports that skip a public API
-grep -rnE "'~(modules|entities)/[^/']+/" src
+When an import fails, move the code, do not silence the rule with `eslint-disable`. The sections above say where it belongs.
 
-# Lower layers that import upper ones
-grep -rnE "'~(app|modules)" src/entities src/shared
-grep -rnE "'~app" src/modules
-grep -rnE "'(\.\./)+pages/" src/modules | grep -E "^src/modules/[^/]+/(features|entities|shared)/"
-grep -rnE "'(\.\./)+features/" src/modules | grep -E "^src/modules/[^/]+/(entities|shared)/"
+ESLint does not see these, so check them in the diff yourself:
 
-# Slices that import a slice of the same layer
-grep -rnE "'\.\./\.\./[a-z-]+'" src/modules | grep -E "^src/modules/[^/]+/(pages|features|entities)/"
-grep -rnE "'(~entities/|\.\./\.\./[a-z-]+')" src/entities
-
-# Wildcard re-exports
-grep -rn "export \*" src --include=index.ts
-```
-
-They do not see cycles between modules. If you added an import of another module, check that it does not lead back to yours.
-
-Then look at the diff once more: is anything exported that nobody outside uses, and is there a new slice in the top-level `entities`, or new code in the top-level `shared`, that only one module uses and `app` does not?
+- **Cycles between modules.** If you added an import of another module, make sure that it does not lead back to yours.
+- **Exports that nobody outside uses.**
+- **Code shared too early:** a new slice in the top-level `entities`, or new code in the top-level `shared`, that only one module uses and `app` does not.

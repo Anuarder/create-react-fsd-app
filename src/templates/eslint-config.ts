@@ -8,6 +8,8 @@ import { defineConfig } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+import boundaries from './eslint.boundaries.js';
+
 export default defineConfig(
   {
     name: 'app/files-to-ignore',
@@ -46,6 +48,8 @@ export default defineConfig(
       curly: ['error', 'all'],
     },
   },
+
+  boundaries,
 
   {
     name: 'app/vitest',
